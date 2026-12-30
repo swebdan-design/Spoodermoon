@@ -60,15 +60,15 @@ def hero(tex):
                 p, q = pt(*k); h.begin(1); h.normal(q); h.vert(p, (64*k[0]/n, 32*k[1]/2))
     h.tex(None)
     for s in (-1,1):                                                                               # oversized luminous goggles
-        c = np.array((s*.19,.47,.37)); f = np.array((s*.34,.05,.94)); f /= np.linalg.norm(f); u = np.cross((0,1,0),f); u /= np.linalg.norm(u); v = np.cross(f,u); R = lambda r,z,i,N=8: tuple(c+f*z+(u*math.cos(2*math.pi*i/N)+v*math.sin(2*math.pi*i/N))*r)
-        h.mat(P["silver"]); [h.poly([R(.205,-.05,i),R(.205,-.05,i+1),R(.185,.06,i+1),R(.185,.06,i)], np.array(R(1,0,i+.5))-c, lit=True) for i in range(8)]
+        c = np.array((s*.18,.50,.37)); f = np.array((s*.34,.05,.94)); f /= np.linalg.norm(f); u = np.cross((0,1,0),f); u /= np.linalg.norm(u); v = np.cross(f,u); R = lambda r,z,i,N=8: tuple(c+f*z+(u*math.cos(2*math.pi*i/N)+v*math.sin(2*math.pi*i/N))*r)
+        h.mat(P["silver"]); [h.poly([R(.178,-.05,i),R(.178,-.05,i+1),R(.160,.06,i+1),R(.160,.06,i)], np.array(R(1,0,i+.5))-c, lit=True) for i in range(8)]
         h.mat((255,255,255), .55); h.tex("lens"); L = lambda i: (16-13.5*math.cos(2*math.pi*i/8), 16-13.5*math.sin(2*math.pi*i/8))
         for i in range(8):
-            q = [(tuple(c+f*.10),(16,16)),(R(.185,.06,i),L(i)),(R(.185,.06,i+1),L(i+1))]; h.poly([v for v, _ in q], f, [t for _, t in q], lit=True)
+            q = [(tuple(c+f*.10),(16,16)),(R(.160,.06,i),L(i)),(R(.160,.06,i+1),L(i+1))]; h.poly([v for v, _ in q], f, [t for _, t in q], lit=True)
         h.tex(None); h.mat(SKIN); h.ell((s*.48,.37,.0),(.07,.13,.09),5,4)                         # ears that stick out through the hood
         h.mat((190,196,214)); a, b, e = (s*.24,.76,0), (s*.30,1.0,.04), (s*.42,1.10,.10); h.tube(a,b,.022,.02,3); h.tube(b,e,.02,.02,3); h.mat(P["yellow"],.7); h.ell(e,(.055,)*3,5,3)
     h.mat((132,98,74))                                                                                    # the curl that no hood can hold down
-    for x, y, z, X, Y, Z, w in ((-.06,.80,.02,-.12,1.02,.02,.10),(-.12,1.00,.02,.02,1.12,.06,.075),(.02,1.12,.06,.13,1.02,.10,.055),(.03,.80,.06,.08,.98,.12,.07),(.08,.97,.12,.02,1.01,.17,.05)): h.tube((x,y,z),(X,Y,Z),w,w*.72,5)
+    for x, y, z, X, Y, Z, w in ((-.05,.80,.02,-.11,.95,.02,.09),(-.11,.94,.02,-.01,1.01,.06,.06),(-.01,1.01,.06,.10,.95,.12,.045),(.05,.80,.08,.13,.91,.14,.05),(-.12,.93,.0,-.20,.99,-.03,.03)): h.tube((x,y,z),(X,Y,Z),w,w*.72,5)
     m["head"] = h
     t = W(); t.mat(navy); t.ell((0,.27,.02),(.275,.34,.255),9,6)                                    # rounded belly
     t.mat((150,96,60)); t.tube((0,.03,.01),(0,.11,.01),.285,.29,9)                                  # belt of household objects
@@ -89,7 +89,7 @@ def hero(tex):
 
 def props(tex):
     m = {}; r = random.Random(6)
-    k = M(tex, 5); k.mat((206,214,240), .3); k.ell((0,0,0),(.42,.36,.4),6,4); k.mat(P["yellow"], .8)
+    k = M(tex, 5); k.mat((140,150,190), .12); k.ell((0,0,0),(.42,.36,.4),6,4); k.mat(P["yellow"], .8)
     for a in range(3): t = a*2.1; k.ell((.33*math.cos(t),.08*(a-1),.33*math.sin(t)),(.13,.13,.13),5,3)
     m["rock"] = k
     n = M(tex, 5); n.mat((255,190,60), .45); n.ell((0,0,0),(.6,.42,.42),7,4); n.ell((.34,.16,.05),(.3,.27,.3),6,3); n.ell((-.36,-.06,.08),(.27,.3,.28),6,3); m["nugget_item"] = n
@@ -109,8 +109,8 @@ def props(tex):
     e.mat(SKIN); e.ell((0,1.42,0),(.27,.29,.27),7,5); e.mat(P["ink"]); e.boxy((-.26,1.42,.12),(.26,1.55,.29)); e.mat(WHITE,.5); [e.boxy((s_*.11-.05,1.46,.2),(s_*.11+.05,1.53,.31)) for s_ in (-1,1)]
     e.mat((226,176,104)); e.ell((0,1.74,0),(.36,.17,.3),7,3); m["goon"] = e
     a = M(tex, 7); a.mat((196,70,64)); a.tube((0,0,0),(0,-.36,0),.11,.09,5); a.mat(SKIN); a.ell((0,-.44,0),(.12,.12,.12),5,3); m["goon_arm"] = a
-    c = M(tex, 7); c.mat(P["silver"], .3); c.ell((0,.85,0),(.5,.9,.5),7,6)
-    c.mat((255,255,255),.6); [c.tube((.5*math.cos(t),.5+.35*q,.5*math.sin(t)),(.5*math.cos(t+1.3),.75+.35*q,.5*math.sin(t+1.3)),.04,.04,3) for q in range(3) for t in (q,q+2.1,q+4.2)]; m["cocoon"] = c
+    c = M(tex, 7); c.mat((150,164,186), .05); c.ell((0,.85,0),(.5,.9,.5),7,6)
+    c.mat((255,255,255),.45); [c.tube((.5*math.cos(t),.5+.35*q,.5*math.sin(t)),(.5*math.cos(t+1.3),.75+.35*q,.5*math.sin(t+1.3)),.04,.04,3) for q in range(3) for t in (q,q+2.1,q+4.2)]; m["cocoon"] = c
     p = M(tex, 7); p.mat((150,156,184)); p.ell((0,0,0),(.16,.17,.3),6,4); p.ell((0,.2,.22),(.11,.12,.12),6,3); p.mat(P["orange"]); p.ell((0,.18,.36),(.04,.04,.08),4,2); p.mat((90,190,150)); p.tube((0,.08,.18),(0,.15,.2),.115,.11,6); m["pigeon"] = p
     w = M(tex, 7, cull="none"); w.mat((116,122,156)); w.poly([(0,0,.14),(.5,.05,.02),(.44,.04,-.2),(0,0,-.16)], (0,1,0), lit=True); m["wing"] = w
     l = M(tex, 5); l.mat(P["orange"], .3); l.ell((0,.5,0),(.5,.6,.5),8,5); l.mat((255,255,255)); l.tube((0,-.1,0),(0,-1.4,0),.02,.02,3); m["balloon"] = l

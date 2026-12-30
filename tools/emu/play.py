@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Drives the real ROM in the headless emulator: boots it, plays it and measures it.
 usage: play.py [rom] [output folder] [emulator]"""
-import os, struct, subprocess, sys
+import os, re, struct, subprocess, sys
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 K = dict(A=1, B=2, SELECT=4, START=8, RIGHT=16, LEFT=32, UP=64, DOWN=128, R=256, L=512, X=1024, Y=2048)
@@ -11,7 +11,11 @@ class Emu:
         s.out = out; os.makedirs(out, exist_ok=True); s.p = subprocess.Popen([emu, rom] + ([sd] if sd else []), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
         while "ready" not in s.p.stdout.readline(): pass
         s.tel = s.find_telemetry(rom)
-    def cmd(s, c): s.p.stdin.write(c + "\n"); s.p.stdin.flush(); return s.p.stdout.readline().strip()
+    def cmd(s, c): s.p.stdin.write(c + "\n"); s.p.stdin.flush(); return s.answer(re.compile("[0-9a-f]{8}( |$)" if c.startswith("peek") else "(ok|err|stopped)$"))
+    def answer(s, want):                                  # the emulator core also prints notes of its own
+        for l in s.p.stdout:
+            if want.match(l.strip()): return l.strip()
+        raise EOFError("the emulator stopped")
     def keys(s, k): return sum(K[x] for x in k.split("+") if x)
     def run(s, n, k=""): return s.cmd(f"run {n} {s.keys(k)}")
     def tap(s, k, wait=20): s.run(4, k); s.run(wait)

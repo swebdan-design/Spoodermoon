@@ -15,7 +15,7 @@ static Game game; static SaveData save; static bool canSave; static volatile u32
 static void onVBlank() { vblanks++; }
 
 // Read by the automated emulator tests; see tools/emu/play.py.
-struct Telemetry { u32 magic; u32 mode, frame, vblank, cpuPercent, state; s32 pos[3], vel[3]; s32 yaw, camYaw; u32 swings, chain, polygons, vertices, objects, mission, stepNo, events; Game* game; } gTelemetry __attribute__((used)) = {0x53504D4E};
+struct Telemetry { u32 magic; u32 mode, frame, vblank, cpuPercent, state; s32 pos[3], vel[3]; s32 yaw, camYaw; u32 swings, chain, polygons, vertices, objects, mission, stepNo, events; Game* game; Vec* where; Vec* goal; Foe* foes; u16* story; const Mission** current; } gTelemetry __attribute__((used)) = {0x53504D4E};
 
 static void playSounds(const Game& g, u32 pe, u32 ge) {
     const Player& p = g.p;
@@ -69,7 +69,7 @@ static void title() {
 
 // Returns when the player quits to the title.
 static void play() {
-    fade(0, -16, 10); videoGameplay(); game.begin(save); music(TUNE_CITY); setBrightness(3, -16); gTelemetry.mode = 2; gTelemetry.game = &game;
+    fade(0, -16, 10); videoGameplay(); game.begin(save); music(TUNE_CITY); setBrightness(3, -16); gTelemetry.mode = 2; gTelemetry.game = &game; gTelemetry.where = &game.p.pos; gTelemetry.goal = &game.target; gTelemetry.foes = game.foes; gTelemetry.story = &game.save.storyStep; gTelemetry.current = &game.mission;
     bool debug = false, fullMap = false; u32 last = vblanks, fpsMark = vblanks, frames = 0; int fps = 60, cpu = 0, bright = -16; bool dirtySave = false; Pad pad; u32 lateFlags = 0;
     cpuStartTiming(0); u32 t0 = 0;
     for (;;) {

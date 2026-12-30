@@ -99,7 +99,7 @@ def main():
         os.makedirs(os.path.join(ROOT, "assets", d), exist_ok=True); p = os.path.join(tmp, name + ".svg"); open(p, "w").write(s); J.append(dict(svg=p, png=os.path.join(ROOT, "assets", d, name + ".png"), w=w, h=h, css=css))
     for k, (kind, s) in panels().items(): job("comics", "panel" + k, s, *((256,384) if kind == "tall" else (320,208)))
     for e in ("happy","curious","surprised","determined","sleepy"): job("portraits", "alfred_" + e, svg(256,256, rect(0,0,256,256,"#3B2F78") + rays(128,120,14,300,"#5A48A0",.8) + g(jumper(),134,222,.95) + g(head(e,"q"),126,148,.9,-9)), 64, 64)
-    job("ui", "hero_face", svg(152,118, rect(0,0,152,118,SKIN) + g(cheeks()+nose()+mouth("happy"), 76, 6)), 64, 32)
+    job("ui", "hero_face", svg(180,90, rect(0,0,180,90,SKIN) + g(g(cheeks(),0,0,1.1)+g(nose(),0,-4,1.25)+g(mouth("happy"),0,-26,1.4), 90, -7)), 64, 32)
     job("ui", "hero_lens", svg(64,64, rect(0,0,64,64,YEL) + '<path d="M6,46 A30,30 0 0 0 58,46 A40,40 0 0 1 6,46Z" fill="#F2A72E"/><ellipse cx="32" cy="35" rx="11.5" ry="13" fill="#6E4A22"/><ellipse cx="32" cy="35" rx="6" ry="7.5" fill="#111116"/><circle cx="37" cy="29" r="4" fill="#fff"/><path d="M14,25 Q32,14 50,25" stroke="#111116" stroke-width="5" fill="none"/><path d="M9,22 Q14,9 26,7" stroke="#FFFBE0" stroke-width="6" fill="none"/>'), 32, 32)
     job("portraits", "spooder", svg(256,256, rect(0,0,256,256,"#51E5FF") + rays(128,130,14,300,"#8EF0FF",.9) + g(hero_head("happy",uid="q"),126,158,.85,-7)), 64, 64)
     for k in ("mum","dad","lucy","lily","ella","baby","milo","villain"): job("portraits", k, svg(128,128,icon(k)), 64, 64)

@@ -119,7 +119,7 @@ void podUpdate(const Game& g, bool full) {
     if (mode != podMode) { podInvalidate(); podMode = mode; dmaCopy(podArt, BG_PALETTE_SUB + 16, 480); dmaCopy(podArt + 480 + mode * 49152, bgGetGfxPtr(bgPodArt), 49152); gPod.clear(); }
     int size = full ? 192 : 160, ox = full ? 0 : 5, oy = full ? 0 : 27;
     if (full) {
-        if (podVals[0] == -999) { podVals[0] = 0; static const char* const nm[LM_COUNT] = {"Home", "Big Spoon", "Nugget", "Longlegs", "Tower", "Pigeons", "Bridge", "Lab"}; for (int i = 0; i < LM_COUNT; i++) gPod.textC(kBody, clampv((int)((s64)kLandmarks[i].x * size / CITY), 24, 168), (int)((s64)kLandmarks[i].z * size / CITY) + 4, nm[i], UC_WHITE); 
+        if (podVals[0] == -999) { podVals[0] = 0; static const char* const nm[LM_COUNT] = {"Home", "Big Spoon", "Nugget", "Longlegs", "Tower", "Pigeons", "Bridge", "Lab"}; for (int i = 0; i < LM_COUNT; i++) gPod.textC(kBody, clampv((int)((s64)kLandmarks[i].x * size / CITY), 24, 168), (int)((s64)kLandmarks[i].z * size / CITY) + (i == LM_BRIDGE ? -16 : 4), nm[i], UC_WHITE); 
             const char* const rows[3] = {"ROCKS", "NUGGETS", "SOCKS"}; for (int i = 0; i < 3; i++) { gPod.textC(kMid, 224, 8 + i * 42, rows[i], UC_YELLOW); sprintf(b, "%d/%d", g.counts[i], g.totalItems(i)); gPod.textC(kMid, 224, 26 + i * 42, b, UC_WHITE); } gPod.textC(kMid, 224, 140, "GOOD", UC_CYAN); gPod.textC(kMid, 224, 154, "DEEDS", UC_CYAN); sprintf(b, "%d", g.save.incidents); gPod.textC(kMid, 224, 170, b, UC_WHITE); }
     } else {
         const char* ds = districtAt(p.pos); if (ds != podDistrict) { podDistrict = ds; gPod.fill(0, 0, 256, 20, 0); gPod.text(kMid, 5, 1, ds, UC_WHITE); gPod.text(kMid, 252 - textWidth(kMid, "SPOODER POD"), 1, "SPOODER POD", UC_YELLOW); }
@@ -144,7 +144,7 @@ int menuRun(const char* title, MenuItem* it, int n, int row, void (*frame)(), in
     int h = n > 5 ? 24 : 27, top = 34 + (150 - n * h) / 2; bool redraw = true; oamClear(&oamSub, 0, 128);
     for (;;) {
         if (redraw) {
-            gPod.clear(); gPod.textC(kBig, 128, 1, title, UC_YELLOW);
+            gPod.clear(); if (title[0]) { gPod.fill(0, 0, 256, 29, UC_ORANGE); gPod.fill(0, 29, 256, 2, UC_INK); gPod.textC(kBig, 128, 0, title, UC_YELLOW); }
             for (int i = 0; i < n; i++) { bool s = i == row; gPod.box(24 + (s ? -4 : 0), top + i * h, 208 + (s ? 8 : 0), h - 4, s ? UC_ORANGE : it[i].colour ? it[i].colour : (int)UC_NAVY2, s ? UC_WHITE : UC_INK); gPod.textC(kMid, 128, top + i * h + (h - 4 - kMid.h) / 2, it[i].text, s ? UC_WHITE : UC_CREAM); }
             redraw = false;
         }

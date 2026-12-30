@@ -38,7 +38,7 @@ struct Tuning {
     fx camDist        = F(6.6);
     fx camDistFast    = F(9.5);
     fx camHeight      = F(2.1);
-    fx camLookAhead   = F(0.16);   // seconds of velocity
+    fx camLookAhead   = F(0.09);   // seconds of velocity
     fx camYawRate     = F(3.2);    // proportional turn rate behind the player
     int bufferFrames  = 14;        // early swing presses are remembered for this many 60ths
     int coyoteFrames  = 7;
