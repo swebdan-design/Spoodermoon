@@ -1,0 +1,9 @@
+/build/
+/generated/
+__pycache__/
+*.sav
+# Reference photographs are private and must never be committed.
+/reference/
+*.jpg
+*.jpeg
+*.heic
