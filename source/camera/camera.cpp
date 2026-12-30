@@ -48,7 +48,9 @@ void Camera::step(const Player& p, const Pad& pad) {
     dist = ease(dist, T.camDist + mul(T.camDistFast - T.camDist, fast), 24);
 
     // The target sits above the head and leads the motion slightly.
-    Vec want = p.pos + p.vel * T.camLookAhead; want.y = p.pos.y + T.camHeight + clampv(mul(p.vel.y, F(0.05)), -F(1.2), F(1.2));
+    Vec want = p.pos + p.vel * T.camLookAhead; 
+    // When a wall squeezes the camera in, aim lower as well so Alfred stays framed instead of sliding off the bottom.
+    want.y = p.pos.y + F(1.3) + mul(T.camHeight - F(1.3), tmin(fdiv(shown, tmax(dist, ONE)), ONE)) + clampv(mul(p.vel.y, F(0.04)), -F(1.0), F(0.7));
     target.x = ease(target.x, want.x, 4); target.z = ease(target.z, want.z, 4); target.y = ease(target.y, want.y, 5);
     // Easing lags by a few frames of motion; feed the velocity forward so fast swings stay framed.
     target.x += (fx)(((s64)p.vel.x * 205) >> 14); target.z += (fx)(((s64)p.vel.z * 205) >> 14); target.y += (fx)(((s64)p.vel.y * 218) >> 14);

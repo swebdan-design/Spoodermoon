@@ -188,7 +188,7 @@ void renderWorld(const Game& g, bool debug) {
     // Sky: scroll with yaw and pitch. The painted horizon is at row 190.
     int hz = 96 - (fdiv(spi, tmax(cp, F(.3))) * 166 >> 12); bgSetScroll(bgSky, (-c.yaw * 1024 / TURN) & 255, clampv(190 - hz, 0, 250));
 
-    glMatrixMode(GL_MODELVIEW); glResetMatrixStack(); glLoadIdentity();
+    glMatrixMode(GL_MODELVIEW); glLoadIdentity();
     m4x3 m; m.m[0] = camR.x; m.m[1] = camU.x; m.m[2] = -camF.x; m.m[3] = camR.y; m.m[4] = camU.y; m.m[5] = -camF.y; m.m[6] = camR.z; m.m[7] = camU.z; m.m[8] = -camF.z; m.m[9] = m.m[10] = m.m[11] = 0;
     glLoadMatrix4x3(&m);
     glLight(0, RGB15(31, 30, 25), floattov10(-.55), floattov10(-.62), floattov10(.5)); glLight(1, RGB15(9, 9, 18), floattov10(.6), floattov10(-.1), floattov10(-.7));

@@ -54,7 +54,7 @@ void drawHero(const Player& p, const Game* g, Vec at) {
         }
         case ST_AIR:
             if (p.diving) { t[J_LEAN] = D(128); t[J_ARM_L] = t[J_ARM_R] = D(-172); t[J_HEAD] = D(-26); t[J_LEG_L] = D(5); t[J_LEG_R] = D(-3); ease = 6; }
-            else if (p.floating) { t[J_ARM_L] = t[J_ARM_R] = 0; t[J_SPREAD_L] = D(-92); t[J_SPREAD_R] = D(92); t[J_LEG_L] = D(12); t[J_KNEE_L] = D(30); t[J_LEAN] = D(14); capeAng = D(120); }
+            else if (p.floating) { t[J_ARM_L] = t[J_ARM_R] = 0; t[J_SPREAD_L] = D(-92); t[J_SPREAD_R] = D(92); t[J_LEG_L] = D(12); t[J_KNEE_L] = D(30); t[J_LEAN] = D(14); capeAng = D(84); }
             else if (g && g->flop) { t[J_LEAN] = D(88); t[J_SPREAD_L] = D(-115); t[J_SPREAD_R] = D(115); t[J_LEGSPREAD] = D(34); t[J_HEAD] = D(-34); ease = 2; }
             else if (p.vel.y > F(3)) { t[J_ARM_L] = D(-150); t[J_ARM_R] = D(-24); t[J_ELB_R] = D(-70); t[J_LEG_L] = D(-62); t[J_KNEE_L] = D(82); t[J_LEG_R] = D(14); t[J_KNEE_R] = D(18); t[J_LEAN] = D(10); }
             else { s32 w = fsin(tk * 900); t[J_ARM_L] = D(-34) + (w >> 3); t[J_ARM_R] = D(-34) - (w >> 3); t[J_SPREAD_L] = D(-74); t[J_SPREAD_R] = D(74); t[J_LEG_L] = D(-34); t[J_KNEE_L] = D(48); t[J_LEG_R] = D(16); t[J_KNEE_R] = D(28); t[J_LEAN] = hs > F(8) ? D(20) : 0; }
@@ -72,7 +72,7 @@ void drawHero(const Player& p, const Game* g, Vec at) {
     if (g && g->pop.frames > 6 && g->pop.colour == 1 && p.state == ST_GROUND && !attack && !g->flop && hs < F(1) && !p.stagger) { t[J_ARM_L] = t[J_ARM_R] = D(-168); t[J_SPREAD_L] = D(-24); t[J_SPREAD_R] = D(24); t[J_CROUCH] = -(iabs(fsin(tk * 1400)) >> 4); }      // victory
     // The cape streams behind the motion: speed lifts it, falling lifts it further.
     if (p.state == ST_AIR || p.state == ST_ZIP || p.state == ST_SWING) capeAng += (s32)(((s64)tmax(-p.vel.y, 0) * D(3.6)) >> 12);
-    t[J_CAPE0] = clampv(capeAng, 0, (s32)D(p.diving ? 60 : 150)); t[J_CAPE1] = clampv(capeAng / 3, 0, (s32)D(30)) + flutter * (sp > F(3) ? 3 : 1);
+    t[J_CAPE0] = clampv(capeAng, 0, (s32)D(p.diving ? 40 : 84)); t[J_CAPE1] = clampv(capeAng / 3, 0, (s32)D(30)) + flutter * (sp > F(3) ? 3 : 1);
     for (int i = 0; i < J_COUNT; i++) { s32 d = t[i] - cur[i]; int e = i >= J_CAPE0 && i <= J_CAPE1 ? 5 : ease; cur[i] += iabs(d) < e ? d : d / e; }
 
     s32 flip = 0, twist = 0;
@@ -89,7 +89,7 @@ void drawHero(const Player& p, const Game* g, Vec at) {
     rx(cur[J_TORSO]); part(mdl_torso);
     limb(mdl_arm, mdl_glove, F(.27), F(.47), F(.24), -cur[J_SPREAD_L], cur[J_ARM_L], cur[J_ELB_L]);
     limb(mdl_arm, mdl_glove, -F(.27), F(.47), F(.24), -cur[J_SPREAD_R], cur[J_ARM_R], cur[J_ELB_R]);
-    glPushMatrix(); glTranslatef32(0, F(.52), -F(.2)); rx(cur[J_CAPE0]); part(mdl_cape0); glTranslatef32(0, -F(.30), 0); rx(cur[J_CAPE1]); part(mdl_cape1); glPopMatrix(1);
+    glPushMatrix(); glTranslatef32(0, F(.47), -F(.24)); rx(cur[J_CAPE0]); part(mdl_cape0); glTranslatef32(0, -F(.30), 0); rx(cur[J_CAPE1]); part(mdl_cape1); glPopMatrix(1);
     glTranslatef32(0, F(.50), 0); rx(cur[J_HEAD] - (p.state == ST_SWING ? cur[J_LEAN] / 3 : 0)); ry(cur[J_HEADY]); part(mdl_head);
     glPopMatrix(1);
 }

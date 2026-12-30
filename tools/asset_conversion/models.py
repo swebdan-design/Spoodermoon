@@ -67,7 +67,7 @@ def hero(tex):
             q = [(tuple(c+f*.10),(16,16)),(R(.185,.06,i),L(i)),(R(.185,.06,i+1),L(i+1))]; h.poly([v for v, _ in q], f, [t for _, t in q], lit=True)
         h.tex(None); h.mat(SKIN); h.ell((s*.48,.37,.0),(.07,.13,.09),5,4)                         # ears that stick out through the hood
         h.mat((190,196,214)); a, b, e = (s*.24,.76,0), (s*.30,1.0,.04), (s*.42,1.10,.10); h.tube(a,b,.022,.02,3); h.tube(b,e,.02,.02,3); h.mat(P["yellow"],.7); h.ell(e,(.055,)*3,5,3)
-    h.mat(HAIR)                                                                                    # the curl that no hood can hold down
+    h.mat((132,98,74))                                                                                    # the curl that no hood can hold down
     for x, y, z, X, Y, Z, w in ((-.06,.80,.02,-.12,1.02,.02,.10),(-.12,1.00,.02,.02,1.12,.06,.075),(.02,1.12,.06,.13,1.02,.10,.055),(.03,.80,.06,.08,.98,.12,.07),(.08,.97,.12,.02,1.01,.17,.05)): h.tube((x,y,z),(X,Y,Z),w,w*.72,5)
     m["head"] = h
     t = W(); t.mat(navy); t.ell((0,.27,.02),(.275,.34,.255),9,6)                                    # rounded belly

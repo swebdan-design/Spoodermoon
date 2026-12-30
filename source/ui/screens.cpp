@@ -23,7 +23,7 @@ static void subLayers() {
 void uiGameplay() {
     gameplay = true; bgHud = bgInit(1, BgType_Text4bpp, BgSize_T_256x256, 0, 1); bgSetPriority(bgHud, 0);
     u16* map = bgGetMapPtr(bgHud); for (int i = 0; i < 1024; i++) map[i] = i < 768 ? i : 767;
-    dmaCopy(kUiPalette, BG_PALETTE + 1, 0); for (int i = 1; i < 16; i++) BG_PALETTE[i] = kUiPalette[i];
+    for (int i = 1; i < 16; i++) BG_PALETTE[i] = kUiPalette[i];
     gTop.clear(); subLayers();
     oamInit(&oamMain, SpriteMapping_1D_32, false); dmaCopy(kUiPalette, SPRITE_PALETTE, 32); dmaCopy(sprites_bin, SPRITE_GFX, sprites_bin_size);
     if (!podArt) { podArt = (u8*)malloc(480 + 2 * 49152 + 14 * 2304); decompress(pod_bin, podArt, LZ77); DC_FlushRange(podArt, 480 + 2 * 49152 + 14 * 2304); }
@@ -122,7 +122,7 @@ void podUpdate(const Game& g, bool full) {
         if (podVals[0] == -999) { podVals[0] = 0; static const char* const nm[LM_COUNT] = {"Home", "Big Spoon", "Nugget", "Longlegs", "Tower", "Pigeons", "Bridge", "Lab"}; for (int i = 0; i < LM_COUNT; i++) gPod.textC(kBody, clampv((int)((s64)kLandmarks[i].x * size / CITY), 24, 168), (int)((s64)kLandmarks[i].z * size / CITY) + 4, nm[i], UC_WHITE); 
             const char* const rows[3] = {"ROCKS", "NUGGETS", "SOCKS"}; for (int i = 0; i < 3; i++) { gPod.textC(kMid, 224, 8 + i * 42, rows[i], UC_YELLOW); sprintf(b, "%d/%d", g.counts[i], g.totalItems(i)); gPod.textC(kMid, 224, 26 + i * 42, b, UC_WHITE); } gPod.textC(kMid, 224, 140, "GOOD", UC_CYAN); gPod.textC(kMid, 224, 154, "DEEDS", UC_CYAN); sprintf(b, "%d", g.save.incidents); gPod.textC(kMid, 224, 170, b, UC_WHITE); }
     } else {
-        const char* ds = districtAt(p.pos); if (ds != podDistrict) { podDistrict = ds; gPod.fill(0, 0, 256, 20, 0); gPod.text(kMid, 5, 1, ds, UC_WHITE); gPod.text(kMid, 172, 1, "SPOODER POD", UC_YELLOW); }
+        const char* ds = districtAt(p.pos); if (ds != podDistrict) { podDistrict = ds; gPod.fill(0, 0, 256, 20, 0); gPod.text(kMid, 5, 1, ds, UC_WHITE); gPod.text(kMid, 252 - textWidth(kMid, "SPOODER POD"), 1, "SPOODER POD", UC_YELLOW); }
         int sp = (int)((s64)p.speed() * 36 / 10 >> 12) / 2 * 2; if (sp != podVals[0]) { podVals[0] = sp; gPod.fill(174, 26, 78, 38, 0); sprintf(b, "%d", sp); gPod.textC(kBig, 204, 28, b, sp > 90 ? UC_ORANGE : UC_WHITE); gPod.text(kBody, 226, 50, "km/h", UC_CYAN); }
         if (p.chain != podVals[1] || p.trickMult != podVals[2] || g.counts[0] != podVals[3] || g.counts[1] != podVals[4] || g.counts[2] != podVals[5]) {
             podVals[1] = p.chain; podVals[2] = p.trickMult; podVals[3] = g.counts[0]; podVals[4] = g.counts[1]; podVals[5] = g.counts[2]; gPod.fill(174, 72, 78, 45, 0);

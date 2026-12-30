@@ -39,7 +39,7 @@ void Game::enterStep() {
     const MissionStep& s = mission->steps[stepNo];
     stepFrames = stepCount = 0; hasTarget = propVisible = false; timeLeft = s.seconds * (T.littleHero ? 0 : 60);      // Little Hero has no timers
     moved = 0; lookFrom = cam.yaw; landedAt = -1; targetRadius = F(3);
-    if (s.say) say(s.who, s.say);
+    if (s.say) { nTalk = 0; say(s.who, s.say); }          // a quick player never sees last step's advice
     if (s.place >= 0 || s.place == -2) { target = placePos(s.place); hasTarget = true; }
     if (s.place == -3) {                                   // some other roof, a decent swing away
         int best = 0; fx bd = 0;
